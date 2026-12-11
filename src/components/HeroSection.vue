@@ -1,64 +1,74 @@
 <template>
   <section
     id="home"
-    class="hero relative overflow-hidden bg-linen flex flex-col"
+    class="hero relative overflow-hidden bg-linen"
+    :class="'hero--' + phase"
     @mousemove="onHeroMouseMove"
-    @mouseleave="bubbles = []"
+    @mouseleave="onHeroLeave"
   >
-    <div class="section-wrap w-full flex-1 flex flex-col justify-center pt-8 pb-10 min-[900px]:pt-6 min-[900px]:pb-8">
-      <div class="flex flex-col gap-12 min-[900px]:grid min-[900px]:grid-cols-12 min-[900px]:gap-x-16 min-[900px]:items-center">
+    <div class="section-wrap hero-grid">
 
-        <!-- The teacher, in print: sharp frame, sage offset block, honest caption -->
-        <figure class="hero-photo order-2 min-[900px]:order-1 min-[900px]:col-span-6" v-reveal>
-          <div class="hero-photo__frame">
-            <span class="hero-photo__offset" aria-hidden="true"></span>
-            <span class="hero-photo__clip">
-              <img
-                src="/ola_image.jpg"
-                :alt="t('Aleksandra Susek-Hromada, English teacher', 'Aleksandra Susek-Hromada, nauczycielka języka angielskiego')"
-                class="hero-photo__img"
-                width="800" height="1200"
-                fetchpriority="high"
-              />
-            </span>
-          </div>
-          <figcaption class="hero-photo__cap bubble-safe">
-            Aleksandra Susek-Hromada · {{ t('English teacher · owner of BeChatty', 'lektorka języka angielskiego · właścicielka BeChatty') }}
-          </figcaption>
-        </figure>
+      <div class="hero-copy bubble-safe">
+        <h1 class="hero-title">{{ t(headline.en, headline.pl) }}</h1>
+        <p class="hero-sub">{{ t(headline.subEn, headline.subPl) }}</p>
 
-        <!-- The opening exchange: the answer in poster type -->
-        <div class="order-1 min-[900px]:order-2 min-[900px]:col-span-6 bubble-safe">
-          <h1 class="hero-title text-walnut text-[clamp(2.5rem,4.8vw,4rem)] arrive a2" v-html="t(headline.en, headline.pl)"></h1>
-
-          <p class="mt-6 text-ink-soft text-[1.1rem] leading-relaxed max-w-[44ch] arrive a3">
-            {{ t(headline.subEn, headline.subPl) }}
-          </p>
-
-          <div class="mt-9 arrive a4">
-            <a href="#contact" class="btn-primary">
-              {{ t('Book a trial lesson', 'Umów lekcję próbną') }}
-              <i class="fas fa-arrow-right text-[0.8em]" aria-hidden="true"></i>
-            </a>
-          </div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">{{ t('Book a trial lesson', 'Umów lekcję próbną') }}</a>
         </div>
-
+        <ul class="hero-facts">
+          <li v-for="s in stats" :key="s.en">
+            <a v-if="s.href" :href="s.href" target="_blank" rel="noopener" class="hero-facts__link">
+              <span class="hero-facts__num num">{{ s.value }}</span>{{ ' ' }}
+              <span class="hero-facts__label">{{ t(s.en, s.pl) }}</span>
+              <span class="sr-only"> {{ t('(opens in a new tab)', '(otwiera się w nowej karcie)') }}</span>
+            </a>
+            <template v-else>
+              <span class="hero-facts__num num">{{ s.value }}</span>
+              <span class="hero-facts__label">{{ t(s.en, s.pl) }}</span>
+            </template>
+          </li>
+        </ul>
       </div>
+
+      <!-- The logo at hero scale: the coral bubble behind, the blue bubble in
+           front holding Ola's photo. Geometry is the logo's own (viewBox units). -->
+      <div ref="mark" class="mark bubble-safe">
+        <div ref="coralLayer" class="mark-layer mark-layer--coral">
+          <svg class="mark-svg" viewBox="-20 -20 540 640" aria-hidden="true">
+            <rect width="375" height="348" rx="75" fill="var(--terra)" />
+            <polygon points="111,346 130,410 160,346" fill="var(--terra)" />
+          </svg>
+        </div>
+        <div ref="blueLayer" class="mark-layer mark-layer--blue">
+          <svg class="mark-svg" viewBox="-20 -20 540 640" aria-hidden="true">
+            <!-- the photo sits 10 units inside, so a blue rim keeps the bubble (and its tail) whole -->
+            <rect x="150" y="100" width="350" height="440" rx="72" fill="var(--sage)" />
+            <polygon points="270,538 286,598 316,538" fill="var(--sage)" />
+          </svg>
+          <img
+            ref="photo"
+            src="/ola_image.jpg"
+            srcset="/ola_image-900.webp 900w, /ola_image-1400.webp 1400w, /ola_image.jpg 2156w"
+            sizes="(max-width: 719.9px) 60vw, 420px"
+            decoding="async"
+            :alt="t('Aleksandra Susek-Hromada, English teacher', 'Aleksandra Susek-Hromada, nauczycielka języka angielskiego')"
+            class="mark-photo"
+            width="2156" height="3840"
+            fetchpriority="high"
+          />
+          <svg class="mark-svg mark-dots" viewBox="-20 -20 540 640" aria-hidden="true">
+            <circle ref="dot0" cx="238" cy="290" r="31" />
+            <circle ref="dot1" cx="325" cy="290" r="31" />
+            <circle ref="dot2" cx="412" cy="290" r="31" />
+          </svg>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Earned credibility: a double-ruled masthead strip, pinned to the fold -->
-    <div class="hero-band mt-auto bubble-safe">
-      <ul class="section-wrap grid grid-cols-1 sm:grid-cols-3">
-        <li v-for="s in stats" :key="s.en" class="band-item">
-          <span class="band-num num">{{ s.value }}</span>
-          <span class="band-label">{{ t(s.en, s.pl) }}</span>
-        </li>
-      </ul>
-    </div>
-
-    <!-- A word floats up wherever the cursor lingers: a small, playful
-         "conversation" aside. It steps out of the way over anything
-         with text of its own, so it never fights what it's near. -->
+    <!-- A word floats up wherever the cursor lingers: the Polish word and its
+         English twin, in the logo's speech bubble. It steps out of the way over
+         anything with text of its own, so it never fights what it's near. -->
     <TransitionGroup name="bubble-pop" tag="div" class="word-bubbles" aria-hidden="true">
       <span v-for="b in bubbles" :key="b.id" class="word-bubble" :style="{ left: b.x + 'px', top: b.y + 'px' }">
         <span class="bubble-pl">{{ b.pl }}</span>
@@ -69,28 +79,131 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick, onMounted, onUnmounted } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
 
 const { t } = useLanguage()
 
 const headline = {
-  en: 'Speak English with <em>confidence</em>, not hesitation.',
-  pl: 'Mów po angielsku <em>pewnie</em> i bez blokady.',
-  subEn: 'Practical and professional online English lessons for teenagers and adults.',
+  en: 'Speak English with confidence, not hesitation',
+  pl: 'Mów po angielsku pewnie i bez blokady',
+  subEn: 'Practical and effective online English lessons for teenagers and adults.',
   subPl: 'Praktyczne i skuteczne lekcje języka angielskiego online dla młodzieży i dorosłych.',
 }
 
 const stats = [
   { value: '10+',  en: 'years of teaching', pl: 'lat doświadczenia' },
   { value: '250+', en: 'students taught',   pl: 'uczniów' },
-  { value: '5.0★', en: 'avg. student rating', pl: 'średnia ocena uczniów' },
+  { value: '5.0',  en: 'rating on e\u2011korepetycje.net', pl: 'ocena na e\u2011korepetycje.net',   // non-breaking hyphen
+    href: 'https://www.e-korepetycje.net/aleksandraaleksandra92' },
 ]
 
-// A little word floats up as the cursor moves through the hero — a nod to
+/* ── The arrival. Timeline, ms after the mark comes into view ──
+ *    0  coral bubble grows out of its tail: squash, stretch, settle  (squash and stretch, follow-through)
+ *  160  blue bubble does the same, overlapping                       (overlapping action)
+ *  480  typing dots hop once, 110ms apart: she is typing             (anticipation)
+ * 1100  outer dots slide into the middle one                         (anticipation)
+ * 1360  the middle dot fades and Ola's photo opens out of it         (staging)
+ */
+const AT = { coral: 0, blue: 160, dots: 480, gather: 1100, open: 1360 }
+const BUBBLE = {
+  dur: 760,
+  easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
+  keys: [
+    { transform: 'translateY(28px) scale(0.86, 0.86)', opacity: 0 },
+    { opacity: 1, offset: 0.15 },          // solid early, so blue never mixes muddy over coral
+    { transform: 'translateY(-4px) scale(1.05, 0.95)', offset: 0.55 },
+    { transform: 'translateY(0) scale(0.985, 1.02)', offset: 0.78 },
+    { transform: 'none', opacity: 1 },
+  ],
+}
+const DOTS = { hop: 16, gap: 110, round: 460, rounds: 1, spacing: 87, gatherDur: 260 }
+const OPEN = { dur: 1000, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', at: '50% 43%', from: '4%', to: '80%' }
+const DEPTH = { coral: -12, blue: 16, k: 0.08, damping: 0.82 }
+
+const mark = ref(null), coralLayer = ref(null), blueLayer = ref(null), photo = ref(null)
+const dot0 = ref(null), dot1 = ref(null), dot2 = ref(null)
+// 'wait' = before the arrival: bubbles not yet there, photo closed to the middle dot. The prerendered snapshot keeps this state, so the arrival
+// plays in full for every visitor. 'play' = arriving. 'open' = settled.
+const phase = ref('wait')
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const snapshot = !!window.__BC_SNAPSHOT__          // the build's prerender is capturing the page
+let observer = null
+
+function playArrival() {
+  const dots = [dot0.value, dot1.value, dot2.value]
+  const T = AT
+  phase.value = 'play'
+  coralLayer.value.animate(BUBBLE.keys, { duration: BUBBLE.dur, delay: T.coral, easing: BUBBLE.easing, fill: 'backwards' })
+  blueLayer.value.animate(BUBBLE.keys, { duration: BUBBLE.dur, delay: T.blue, easing: BUBBLE.easing, fill: 'backwards' })
+  // One timeline per dot, so the hops and the gather never fight over transform.
+  dots.forEach((d, i) => {
+    const start = T.dots + i * DOTS.gap
+    const len = T.gather + DOTS.gatherDur - start
+    const at = ms => Math.min(1, Math.max(0, ms / len))
+    const keys = [{ offset: 0, transform: 'translate(0px, 0px) scale(1)', opacity: 1 }]
+    for (let r = 0; r < DOTS.rounds; r++) {
+      const up = r * DOTS.round + DOTS.round * 0.3, down = r * DOTS.round + DOTS.round * 0.6
+      if (down > T.gather - start) break             // every hop lands before the gather
+      keys.push({ offset: at(up), transform: `translate(0px, -${DOTS.hop}px) scale(1)`, opacity: 1 })
+      keys.push({ offset: at(down), transform: 'translate(0px, 0px) scale(1)', opacity: 1 })
+    }
+    keys.push({ offset: at(T.gather - start), transform: 'translate(0px, 0px) scale(1)', opacity: 1 })
+    keys.push({ offset: 1, transform: `translate(${(1 - i) * DOTS.spacing}px, 0px) scale(${i === 1 ? 1.25 : 0.7})`, opacity: i === 1 ? 1 : 0 })
+    d.animate(keys, { duration: len, delay: start, fill: 'forwards' })
+  })
+  dot1.value.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: T.open, fill: 'forwards' })
+  const opening = photo.value.animate(
+    [{ clipPath: `circle(${OPEN.from} at ${OPEN.at})` }, { clipPath: `circle(${OPEN.to} at ${OPEN.at})` }],
+    { duration: OPEN.dur, delay: T.open, easing: OPEN.easing, fill: 'forwards' },
+  )
+  // Hold the last frame until the settled class is painted, then let go:
+  // without the hold, one frame of the 'play' clip shows the photo shut again.
+  opening.onfinish = async () => { phase.value = 'open'; await nextTick(); requestAnimationFrame(() => opening.cancel()) }
+}
+
+/* Pointer depth: the two bubbles drift apart under the cursor, each on its own
+   pair of springs (x and y), so a diagonal move never desyncs. */
+const springs = {
+  coral: { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, depth: DEPTH.coral },
+  blue:  { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, depth: DEPTH.blue },
+}
+let raf = 0
+function aimDepth(nx, ny) {
+  for (const s of Object.values(springs)) { s.tx = nx * s.depth; s.ty = ny * s.depth }
+  if (!raf) raf = requestAnimationFrame(stepDepth)
+}
+function stepDepth() {
+  let moving = false
+  for (const [name, s] of Object.entries(springs)) {
+    s.vx = (s.vx + (s.tx - s.x) * DEPTH.k) * DEPTH.damping
+    s.vy = (s.vy + (s.ty - s.y) * DEPTH.k) * DEPTH.damping
+    s.x += s.vx; s.y += s.vy
+    const el = name === 'coral' ? coralLayer.value : blueLayer.value
+    if (el) el.style.translate = `${s.x.toFixed(2)}px ${s.y.toFixed(2)}px`
+    if (Math.abs(s.vx) + Math.abs(s.vy) > 0.01 || Math.abs(s.tx - s.x) + Math.abs(s.ty - s.y) > 0.05) moving = true
+  }
+  raf = moving ? requestAnimationFrame(stepDepth) : 0
+}
+
+onMounted(() => {
+  if (snapshot) return                              // the static page keeps the 'wait' state
+  if (reduceMotion || !('IntersectionObserver' in window)) { phase.value = 'open'; return }
+  // Play when the mark is really on screen: on phones it sits below the headline.
+  observer = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return
+    observer.disconnect()
+    // two frames later: the app's first full paint is done, so the arrival
+    // doesn't share its opening frames with the start-up work
+    requestAnimationFrame(() => requestAnimationFrame(playArrival))
+  }, { threshold: 0.35 })
+  observer.observe(mark.value)
+})
+onUnmounted(() => { cancelAnimationFrame(raf); observer?.disconnect() })
+
+// A little word floats up as the cursor moves through the hero, a nod to
 // the site's whole "conversation" idea. Throttled so it stays a garnish,
-// not a distraction, and it clears instantly over anything with its own
-// text (see .bubble-safe) so it never sits on top of what someone's reading.
+// and it clears instantly over anything with its own text (see .bubble-safe).
 const wordPairs = [
   { pl: 'witaj',        en: 'hello' },
   { pl: 'dziękuję',     en: 'thank you' },
@@ -133,15 +246,22 @@ const wordPairs = [
 ]
 
 const bubbles = ref([])
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 let nextId = 0
 let lastSpawn = 0
 let lastX = 0
 let lastY = 0
 let lastIndex = -1
 
+function onHeroLeave() {
+  bubbles.value = []
+  aimDepth(0, 0)
+}
+
 function onHeroMouseMove(e) {
   if (reduceMotion) return
+
+  const rect = e.currentTarget.getBoundingClientRect()
+  aimDepth((e.clientX - rect.left) / rect.width - 0.5, (e.clientY - rect.top) / rect.height - 0.5)
 
   if (e.target.closest('.bubble-safe')) {
     if (bubbles.value.length) bubbles.value = []
@@ -160,7 +280,6 @@ function onHeroMouseMove(e) {
   lastIndex = idx
   const pair = wordPairs[idx]
 
-  const rect = e.currentTarget.getBoundingClientRect()
   const x = e.clientX - rect.left + (Math.random() - 0.5) * 90 - 50
   const y = e.clientY - rect.top - 60
 
@@ -171,91 +290,68 @@ function onHeroMouseMove(e) {
 </script>
 
 <style scoped>
-/* The hero owns the whole first screen: viewport height minus the sticky
-   nav. min-height (not height) so short viewports still fit the content;
-   dvh keeps mobile address bars from causing layout jumps. */
-.hero { min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh - var(--header-h)); }
-
-.hero-title { font-weight: 580; line-height: 1.06; letter-spacing: -0.024em; }
-
-/* the emphasis word is "marked" with a soft terracotta stroke — the teacher's
-   pen, not a highlighter. Drawn as an SVG so it keeps a hand-made curve. */
-.hero-title :deep(em) {
-  font-style: italic; font-weight: 520; color: var(--terra-mid);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9 C 55 3.5, 150 3, 197 7.5' fill='none' stroke='%23D96828' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 0 94%;
-  background-size: 100% 0.32em;
-  padding-bottom: 0.09em;
+/* The hero owns the first screen: viewport height minus the sticky header.
+   min-height (not height) so short viewports still fit the content. */
+.hero {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: calc(100vh - var(--header-h)); min-height: calc(100dvh - var(--header-h));
+}
+.hero-grid {
+  width: 100%;
+  display: grid; align-items: center;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-block: 2rem 3rem;
 }
 
-/* ── The photo block: sharp, ruled, offset in sage ──
-   Grid, not fit-content: the caption (nowrap) sets the column's
-   max-content width, and the frame stretches to match it — so the
-   photo is always exactly as wide as its caption line, in either
-   language, with no hardcoded px guess. */
-.hero-photo { display: grid; max-width: calc(27rem + 20px); margin-inline: auto; }
-.hero-photo__frame { position: relative; width: 100%; }
-@media (min-width: 900px) {
-  /* fills its (now wider) column, left-aligned toward the centre gap */
-  .hero-photo { max-width: calc(34rem + 20px); margin-inline: 0 auto; }
+/* ── Copy ── */
+.hero-title {
+  font-weight: 500;
+  font-size: clamp(3rem, 5.6vw, 5rem);
+  line-height: 0.98; letter-spacing: -0.03em;
+  color: var(--walnut);
 }
-.hero-photo__offset {
-  position: absolute; inset: 0; z-index: 0;
-  transform: translate(14px, 14px);
-  background: var(--sage);
-  border-radius: var(--radius);
-}
-.hero-photo__clip {
-  position: relative; z-index: 1;
-  display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden;
-  border: 1.5px solid var(--walnut);
-  border-radius: var(--radius);
-}
-.hero-photo__img {
-  width: 100%; height: 100%;
-  /* bottom-anchor the crop so it trims off the top of the frame (hair/
-     background headroom) rather than the desk/laptop at the bottom */
-  object-fit: cover; object-position: 50% 28%;
-}
-.hero-photo__cap {
-  margin-top: 1.4rem;
-  font-size: 0.62rem; color: var(--ink-mute);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-@media (min-width: 900px) {
-  .hero-photo__cap { font-size: 0.78rem; }
+.hero-sub { margin-top: 1.5rem; max-width: 36rem; font-size: 1.125rem; line-height: 1.6; color: var(--ink-soft); }
+.hero-actions { margin-top: 2rem; }
+.hero-facts { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.5rem; }
+.hero-facts__num { display: block; font-size: 1.75rem; line-height: 1; color: var(--terra-deep); }
+.hero-facts__label { display: block; margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.3; color: var(--ink-mute); }
+/* the rating links to its source: the label reads as a link, the figure stays a figure */
+.hero-facts__link { display: block; }
+.hero-facts__link .hero-facts__label { text-decoration: underline; text-decoration-color: color-mix(in oklch, var(--ink-mute) 45%, transparent); text-underline-offset: 3px; transition: color .15s ease, text-decoration-color .15s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .hero-facts__link:hover .hero-facts__label { color: var(--ink); text-decoration-color: currentColor; }
 }
 
-/* ── Proof strip: double-ruled, serif numerals ── */
-.hero-band {
-  border-top: 2px solid var(--rule);
-  border-bottom: 2px solid var(--rule);
-  background: var(--bg-alt);
+/* ── The mark. Every position below is the logo geometry from the SVG
+      viewBox (-20 -20 540 640), turned into percentages of the box. ── */
+.mark { position: relative; width: 100%; max-width: 680px; justify-self: end; aspect-ratio: 540 / 640; }
+.mark-layer { position: absolute; inset: 0; }
+.mark-layer--coral { transform-origin: 27.8% 67.2%; }   /* the coral tail tip: it grows out of its tail */
+.mark-layer--blue  { transform-origin: 56.7% 96.6%; }   /* the blue tail tip */
+.mark-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mark-photo {
+  position: absolute;
+  left: 33.33%; top: 20.31%; width: 61.11%; height: 65.63%;   /* 10 units inside the blue rect: x160 y110 w330 h420 */
+  border-radius: 18.79% / 14.76%;                              /* rx 62, concentric with the rect's rx 72 */
+  object-fit: cover; object-position: 50% 34%;                 /* face and hands lead; as little laptop as the crop allows */
 }
-.band-item {
-  display: flex; align-items: baseline; gap: 0.75rem;
-  padding: 1.15rem 0;
-}
-.band-num { font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1; color: var(--terra-deep); }
-.band-label { font-size: 0.92rem; line-height: 1.3; color: var(--ink-soft); font-weight: 500; }
-@media (min-width: 640px) {
-  .band-item { justify-content: center; }
-  .band-item + .band-item { border-left: 1.5px solid var(--rule); }
-}
-@media (max-width: 639.9px) {
-  .band-item + .band-item { border-top: 1px solid var(--line); }
-}
+.mark-dots { fill: var(--linen); }
+.mark-dots circle { transform-box: fill-box; transform-origin: 50% 50%; }
+.hero--wait .mark-layer { opacity: 0; }                                  /* nothing there before the arrival */
+.hero--wait .mark-photo, .hero--play .mark-photo { clip-path: circle(4% at 50% 43%); }   /* closed to the middle dot */
+.hero--open .mark-dots { display: none; }
 
-/* the exchange unfolds in sequence */
-.arrive { animation: arrive .6s var(--ease-expo) both; }
-.a2 { animation-delay: .5s; }
-.a3 { animation-delay: .7s; }
-.a4 { animation-delay: .85s; }
-@keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (max-width: 719.9px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
+  .mark { justify-self: center; max-width: 440px; }
+  .hero-facts { gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .arrive { animation: none; }
+  .mark .mark-dots { display: none; }
+  .hero .mark-layer { opacity: 1; }
+  .hero .mark-photo { clip-path: none; }
 }
 
 /* ── Mouse-trail word bubbles: a hero-only aside, never over text ── */
@@ -263,14 +359,12 @@ function onHeroMouseMove(e) {
 .word-bubble {
   position: absolute;
   background: var(--surface);
-  border: 1.5px solid var(--terra);
   border-radius: var(--radius-bubble);
-  padding: 0.5rem 1rem 0.6rem;
-  box-shadow: 0 6px 18px color-mix(in oklch, var(--walnut) 16%, transparent),
-              0 2px 6px color-mix(in oklch, var(--walnut) 10%, transparent);
+  padding: 0.5rem 1rem;
+  box-shadow: var(--shadow-float);
   text-align: center;
   white-space: nowrap;
-  animation: bubbleFloat 2.5s var(--ease-quint) forwards;
+  animation: bubbleFloat 2.5s var(--ease-out) forwards;
 }
 .word-bubble::after {
   content: '';
@@ -279,14 +373,14 @@ function onHeroMouseMove(e) {
   border-left: 8px solid transparent; border-right: 8px solid transparent;
   border-top: 8px solid var(--surface);
 }
-.bubble-pl { display: block; font-size: 0.68rem; font-style: italic; color: var(--ink-mute); }
-.bubble-en { display: block; font-size: 0.92rem; font-weight: 700; color: var(--ink); font-family: var(--font-display); }
+.bubble-pl { display: block; font-size: 0.75rem; color: var(--ink-mute); }
+.bubble-en { display: block; font-size: 1rem; font-weight: 500; color: var(--ink); font-family: var(--font-display); }
 
 @keyframes bubbleFloat {
-  0%   { opacity: 0; transform: translateY(0)     scale(0.7); }
+  0%   { opacity: 0; transform: translateY(0)     scale(0.95); }
   18%  { opacity: 1; transform: translateY(-10px) scale(1);   }
   75%  { opacity: 1; transform: translateY(-22px) scale(1);   }
-  100% { opacity: 0; transform: translateY(-40px) scale(0.9); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.95); }
 }
 
 /* forced early exit (cursor reached text): a quick fade, not the full float */

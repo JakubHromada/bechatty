@@ -5,7 +5,6 @@ import { ref } from 'vue'
 const currentLang = ref('pl')
 
 document.documentElement.lang = currentLang.value
-document.title = 'BeChatty: Nauczyciel angielskiego'
 
 export function useLanguage() {
   /** Return English or Polish string based on current language */

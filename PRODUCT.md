@@ -15,7 +15,7 @@ Context of use: someone landed here from a search, a referral, or a social link.
 
 ## Product Purpose
 
-BeChatty is the personal landing page of an English teacher with 10+ years of experience and 450+ students taught. The page does three jobs at once and refuses to pick one:
+BeChatty is the personal landing page of an English teacher with 10+ years of experience and 250+ students taught. The page does three jobs at once and refuses to pick one:
 
 1. **Convert trial lessons** — every section should plausibly lead to the contact CTA.
 2. **Build trust through method, voice, and proof** — credentials, reviews, and the teacher's personality, not testimonial fluff.
@@ -54,11 +54,11 @@ Secondary anti-references (lower-priority but still avoid): generic SaaS landing
 
 1. **Warm but professional.** The register is a serious teacher who happens to be welcoming, not a friendly hobbyist. If a treatment would feel at home in a children's classroom, on a coaching funnel, or in a whimsical Etsy storefront, rewrite it. Warmth serves credibility; it never undermines it.
 
-2. **A teacher platform, not a brand machine.** A clean modern typeface and the committed BeChatty brand palette — sage `#8FA89C`, linen `#F7F0E8`, rust orange `#C45028`, walnut `#4A3728`, used per the brand's colour rules (sage 40% everyday, linen 30% breathing room, rust 20% emotional peaks and CTAs, walnut 10% biggest moments; see `colour_rules.jpg`) — signal a serious, qualified educator. Trust cues do the persuading (a professional photo in About, surfaced credentials, real reviews, clear booking), not decoration.
+2. **A teacher platform, not a brand machine.** A clean modern typeface and the committed BeChatty summer palette from the logo — Wedgwood blue `#779ECC`, cream linen `#FAF4EA`, vibrant coral `#FF985A`, ink navy `#2C3D54`, used per the brand's colour rules (blue 40% everyday, linen 30% breathing room, coral 20% emotional peaks and CTAs, navy 10% biggest moments; see `colour_rules.jpg`) — signal a serious, qualified educator. Trust cues do the persuading (a professional photo in About, surfaced credentials, real reviews, clear booking), not decoration.
 
 4. **One page, three jobs, no padding.** The page converts, reassures, and informs at once. Every section must earn its place against all three jobs; a section that exists "because landings usually have one" is wrong. If a section can't justify itself on at least two of {convert, reassure, inform}, cut it or merge it.
 
-5. **Earned credibility, shown clearly.** 10+ years, 450+ students, 90%+ exam results, an honest aggregate rating, and real student reviews are presented as structured social proof — the trust pattern serious tutoring services use. Avoid the fakes: no animated counters, no invented "trusted by"/"as seen on" logos, no fabricated scarcity.
+5. **Earned credibility, shown clearly.** 10+ years, 250+ students, 90%+ exam results, an honest aggregate rating with its source (e-korepetycje.net), and real student reviews are presented as structured social proof — the trust pattern serious tutoring services use. Avoid the fakes: no animated counters, no invented "trusted by"/"as seen on" logos, no fabricated scarcity.
 
 ## Accessibility & Inclusion
 

@@ -27,6 +27,9 @@ async function main() {
       args: ['--no-sandbox', '--disable-setuid-sandbox'],
     })
     const page = await browser.newPage()
+    // Tell the app it is being captured, so the hero keeps its state from
+    // before its arrival and the arrival plays in full when the app starts.
+    await page.evaluateOnNewDocument(() => { window.__BC_SNAPSHOT__ = true })
     await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: 'networkidle0', timeout: 30000 })
 
     // Past the v-reveal failsafe (main.js reveals everything at 2400ms)
