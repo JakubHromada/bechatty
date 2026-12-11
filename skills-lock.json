@@ -1,17 +1,38 @@
 {
-  "version": 1,
   "skills": {
+    "charles-design-tips": {
+      "commit": "4852e8fbbebb1402d5b36ff1015c11918c47085e",
+      "computedHash": "0ebeceb028a7e4a45efebe7aa2b95350bbbe64e6bbdebac399637d232da94b1d",
+      "skillPath": "skills/drops/charles-design-tips/SKILL.md",
+      "source": "LemonFace0309/charles-skills",
+      "sourceType": "github"
+    },
+    "charles-unreasonable-craft": {
+      "commit": "4852e8fbbebb1402d5b36ff1015c11918c47085e",
+      "computedHash": "7a3bcd3755e98bb8aab1404d40556b1a901248cd75c69cbb17de27d0663e4861",
+      "skillPath": "skills/design/charles-unreasonable-craft/SKILL.md",
+      "source": "LemonFace0309/charles-skills",
+      "sourceType": "github"
+    },
+    "charles-unslop": {
+      "commit": "4852e8fbbebb1402d5b36ff1015c11918c47085e",
+      "computedHash": "571b35ff26fd5a2cbc0afaf9949630b57cc0e5d3e711ffaa3e55d2bb88e86f48",
+      "skillPath": "skills/design/charles-unslop/SKILL.md",
+      "source": "LemonFace0309/charles-skills",
+      "sourceType": "github"
+    },
     "design-taste-frontend": {
-      "source": "Leonxlnx/taste-skill",
-      "sourceType": "github",
+      "computedHash": "44f5bbbf437a1d5d08f2540a3db55c2e930395cbdc029276819e942dc158217b",
       "skillPath": "skills/taste-skill/SKILL.md",
-      "computedHash": "899b84384f74f540ea5284d9b2e9234e050998b42eacc805410b518d4226c0b3"
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
     },
     "impeccable": {
-      "source": "pbakaus/impeccable",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skill/SKILL.md",
-      "computedHash": "8833ba9691dd006cea03013cffa8d5aaf0835ec8179186e0188c6fc388737147"
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
