@@ -3,8 +3,10 @@ import { createApp } from 'vue'
 import './style.css'
 import 'virtual:uno.css'
 import App from './App.vue'
+import Icon from './components/Icon.vue'
 
 const app = createApp(App)
+app.component('Icon', Icon)
 
 // v-reveal: reveal elements as they scroll into view.
 // Hard rule: this is a progressive enhancement, never a content gate. Three

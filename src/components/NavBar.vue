@@ -31,7 +31,7 @@
           :aria-expanded="menuOpen ? 'true' : 'false'"
           aria-controls="mobile-nav"
         >
-          <i :class="menuOpen ? 'fas fa-times' : 'fas fa-bars'" aria-hidden="true"></i>
+          <Icon :name="menuOpen ? 'xmark' : 'bars'" />
         </button>
       </div>
     </div>
@@ -49,7 +49,7 @@
             :aria-current="activeId === link.spyId ? 'true' : undefined"
           >
             {{ t(link.en, link.pl) }}
-            <i class="fas fa-arrow-right text-xs" :class="activeId === link.spyId ? 'text-terra-deep' : 'text-ink-mute'" aria-hidden="true"></i>
+            <Icon name="arrow-right" class="text-xs" :class="activeId === link.spyId ? 'text-terra-deep' : 'text-ink-mute'" />
           </a>
         </div>
         <a href="#contact" @click="menuOpen = false" class="btn-primary btn-sm w-full mt-4">

@@ -29,7 +29,7 @@
       <div class="mt-14" v-reveal>
         <a href="#contact" class="btn-primary">
           {{ t('Book a trial lesson', 'Umów lekcję próbną') }}
-          <i class="fas fa-arrow-right text-[0.8em]" aria-hidden="true"></i>
+          <Icon name="arrow-right" class="text-[0.8em]" />
         </a>
       </div>
 

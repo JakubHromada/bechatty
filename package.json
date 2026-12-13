@@ -11,6 +11,8 @@
     "vue": "^3.4.0"
   },
   "devDependencies": {
+    "@fortawesome/free-brands-svg-icons": "~6.5.2",
+    "@fortawesome/free-solid-svg-icons": "~6.5.2",
     "@vitejs/plugin-vue": "^5.0.0",
     "puppeteer": "^23.0.0",
     "unocss": "^0.60.0",
