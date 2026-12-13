@@ -39,20 +39,10 @@
             {{ t(svc.en.note, svc.pl.note) }}
           </p>
 
-          <!-- price: revealed on demand, bottom-anchored across the board.
-               #pricing (first card only) is where "Cennik" in the nav jumps to,
-               so the toggle is reachable without extra scrolling. -->
+          <!-- price: always shown, bottom-anchored across the board.
+               #pricing (first card only) is where "Cennik" in the nav jumps to. -->
           <div class="price-block" :id="k === 0 ? 'pricing' : undefined">
-            <button
-              class="card-toggle-btn self-start"
-              @click="pricesOpen[k] = !pricesOpen[k]"
-              :aria-expanded="pricesOpen[k] ? 'true' : 'false'"
-            >
-              <span>{{ pricesOpen[k] ? t('Hide price', 'Ukryj cenę') : t('See the price', 'Zobacz cenę') }}</span>
-              <Icon name="chevron-down" class="transition-transform duration-300" :style="{ transform: pricesOpen[k] ? 'rotate(180deg)' : 'rotate(0deg)' }" />
-            </button>
-
-            <div v-show="pricesOpen[k]" class="mt-4">
+            <div>
               <p class="price-caption">{{ t('Price per lesson', 'Cena za lekcję') }}</p>
               <template v-for="(group, gi) in svc.prices.pl" :key="gi">
                 <p v-if="group.label" class="price-group">{{ t(svc.prices.en[gi].label, group.label) }}</p>
@@ -77,13 +67,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
 
 const { t } = useLanguage()
-
-// Prices stay collapsed until someone asks to see them
-const pricesOpen = ref([false, false, false])
 
 const services = [
   {
@@ -253,7 +239,11 @@ const facts = [
   border-top: 1.5px solid var(--walnut);
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
-@media (min-width: 1024px) { .price-block { margin-top: auto; } }
+@media (min-width: 1024px) {
+  .price-block { margin-top: auto; }
+  /* the tallest column has no room for "auto": keep the usual gap there too */
+  .board-col > :has(+ .price-block) { margin-bottom: 1.75rem; }
+}
 .price-caption {
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--ink-mute); margin-bottom: 0.35rem;
