@@ -12,7 +12,9 @@ app.component('Icon', Icon)
 // Hard rule: this is a progressive enhancement, never a content gate. Three
 // failsafes guarantee content is shown even if the observer never fires
 // (prerender/headless, background-tab loads, throttled callbacks, JS hiccups):
-//   1. anything at/above the fold on mount reveals on the next frame
+//   1. anything already on screen reveals in the observer's first report,
+//      which runs after layout (no position read in `mounted`, so mounting
+//      many elements never forces a layout per element)
 //   2. no IntersectionObserver support → reveal immediately
 //   3. a global timer reveals whatever is still hidden shortly after load
 const FAILSAFE_MS = 2400
@@ -34,10 +36,9 @@ function show(el) {
 app.directive('reveal', {
   beforeMount(el) { el.classList.add('reveal') },
   mounted(el) {
-    const vh = window.innerHeight || document.documentElement.clientHeight
-    // Above/at the fold, or no observer: play the entrance on the next frame
+    // No observer: play the entrance on the next frame
     // (rAF keeps the opacity transition; a synchronous add would skip it).
-    if (!io || el.getBoundingClientRect().top < vh) {
+    if (!io) {
       requestAnimationFrame(() => requestAnimationFrame(() => show(el)))
       return
     }
