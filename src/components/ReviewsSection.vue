@@ -6,14 +6,18 @@
         <h2 class="text-ink">{{ t('What do students say', 'Co mówią uczniowie') }}<span class="q">?</span></h2>
       </div>
 
-      <!-- honest aggregate, plainly stated -->
+      <!-- honest aggregate, plainly stated, with its checkable source.
+           Every review on this page comes from the e-korepetycje.net profile. -->
       <div class="rating-box mt-8" v-reveal>
-        <span class="num text-[2rem] leading-none text-walnut">5.0</span>
+        <span class="num text-[2rem] leading-none text-walnut" aria-hidden="true">5.0</span>
         <span class="flex flex-col items-start">
           <span class="flex gap-0.5 text-terra-deep text-sm" aria-hidden="true"><Icon name="star" v-for="n in 5" :key="'rs'+n" /></span>
-          <span class="text-xs text-ink-soft mt-1">{{ t('from real student and parent reviews', 'z prawdziwych opinii uczniów i rodziców') }}</span>
+          <span class="text-xs text-ink-soft mt-1">
+            <span class="sr-only">{{ t('Rated 5 out of 5:', 'Ocena 5 na 5:') }}</span>
+            {{ t('student and parent reviews on', 'opinie uczniów i rodziców na') }}
+            <a :href="sourceUrl" target="_blank" rel="noopener" class="source-link">e&#8209;korepetycje.net<span class="sr-only"> {{ t('(opens in a new tab)', '(otwiera się w nowej karcie)') }}</span></a>
+          </span>
         </span>
-        <span class="sr-only">{{ t('Rated 5 out of 5 from real student and parent reviews', 'Ocena 5 na 5 z prawdziwych opinii uczniów i rodziców') }}</span>
       </div>
 
       <!-- The pinned parent story: linen ink on walnut, the rare dark moment -->
@@ -80,6 +84,8 @@ import { ref, computed } from 'vue'
 import { useLanguage } from '../composables/useLanguage'
 
 const { t } = useLanguage()
+
+const sourceUrl = 'https://www.e-korepetycje.net/aleksandraaleksandra92'
 const featuredOpen = ref(false)
 
 const reviews = [
@@ -147,6 +153,13 @@ const rest = computed(() => reviews.filter(r => !r.featured))
 .reviews-band .q-head::before { background: color-mix(in oklch, var(--walnut) 45%, transparent); }
 
 /* Aggregate rating: a plain ruled box, no theatre */
+/* the source reads as a link, like the rating link in the hero */
+.source-link {
+  color: var(--ink); text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, var(--ink-mute) 45%, transparent); text-underline-offset: 3px;
+  transition: text-decoration-color .15s ease;
+}
+.source-link:hover { text-decoration-color: currentColor; }
 .rating-box {
   display: inline-flex; align-items: center; gap: 0.9rem;
   padding: 0.85rem 1.2rem;
