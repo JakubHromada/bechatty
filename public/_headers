@@ -1,0 +1,25 @@
+# Cloudflare Pages headers file. Deploy as public/_headers (Vite copies it to dist/).
+
+# Hashed build files never change: cache them for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images and icons: cache for a week.
+/*.jpg
+  Cache-Control: public, max-age=604800
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.png
+  Cache-Control: public, max-age=604800
+/*.svg
+  Cache-Control: public, max-age=604800
+
+# Every response: HTTPS memory and basic hardening.
+# Start HSTS with one day; raise to 31536000 and add includeSubDomains only after
+# the apex domain (bechatty.pl) is served by Cloudflare over HTTPS.
+/*
+  Strict-Transport-Security: max-age=86400
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: SAMEORIGIN
