@@ -10,7 +10,7 @@
       <!-- Credentials, stamped like certificate seals -->
       <ul class="flex flex-wrap gap-2.5 mt-8" v-reveal>
         <li v-for="c in credentials" :key="c.en" class="stamp">
-          <i :class="c.icon" class="text-[0.75rem]" aria-hidden="true"></i>{{ t(c.en, c.pl) }}
+          <Icon :name="c.icon" class="text-[0.75rem]" />{{ t(c.en, c.pl) }}
         </li>
       </ul>
 
@@ -47,10 +47,10 @@ import { useLanguage } from '../composables/useLanguage'
 const { t } = useLanguage()
 
 const credentials = [
-  { icon: 'fas fa-graduation-cap', en: "Master's, Bournemouth (UK)", pl: 'Magister, Bournemouth (UK)' },
-  { icon: 'fas fa-language',       en: 'English Philology, Kraków',   pl: 'Filologia angielska, Kraków' },
-  { icon: 'fas fa-certificate',    en: 'TEFL certificate (Brighton)', pl: 'Certyfikat TEFL (Brighton)' },
-  { icon: 'fas fa-chalkboard-teacher', en: 'Teaching qualification',          pl: 'Kurs pedagogiczny' },
+  { icon: 'graduation-cap', en: "Master's, Bournemouth (UK)", pl: 'Magister, Bournemouth (UK)' },
+  { icon: 'language',       en: 'English Philology, Kraków',   pl: 'Filologia angielska, Kraków' },
+  { icon: 'certificate',    en: 'TEFL certificate (Brighton)', pl: 'Certyfikat TEFL (Brighton)' },
+  { icon: 'chalkboard-user', en: 'Teaching qualification',          pl: 'Kurs pedagogiczny' },
 ]
 
 const bio = {

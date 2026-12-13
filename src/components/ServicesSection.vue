@@ -7,7 +7,7 @@
       </div>
 
       <div class="flex flex-wrap gap-2 mt-6" v-reveal>
-        <span v-for="f in facts" :key="f.en" class="stamp"><i :class="f.icon" class="text-[0.7rem]" aria-hidden="true"></i>{{ t(f.en, f.pl) }}</span>
+        <span v-for="f in facts" :key="f.en" class="stamp"><Icon :name="f.icon" class="text-[0.7rem]" />{{ t(f.en, f.pl) }}</span>
       </div>
 
       <!-- One honest price board: three services, ruled apart, prices in ink -->
@@ -24,15 +24,15 @@
           <p class="font-bold text-ink text-sm mt-6 mb-2">{{ t('How lessons work', 'Jak wyglądają zajęcia') }}</p>
           <ul class="flex flex-col gap-1.5 text-sm text-ink-soft leading-relaxed">
             <li v-for="(point, j) in svc.pl.points" :key="j" class="flex items-start gap-2">
-              <i class="fas fa-check mt-1 shrink-0" :style="{ color: svc.tone }" aria-hidden="true"></i>
+              <Icon name="check" class="mt-1 shrink-0" :style="{ color: svc.tone }" />
               <span>{{ t(svc.en.points[j], point) }}</span>
             </li>
           </ul>
 
           <div class="flex flex-col gap-1.5 text-sm text-ink-soft mt-5">
-            <p v-if="svc.pl.levels" class="flex items-center gap-2"><i class="fas fa-layer-group w-4 text-center" :style="{ color: svc.tone }" aria-hidden="true"></i><span><strong class="text-ink">{{ t('Levels', 'Poziomy') }}:</strong> {{ t(svc.en.levels, svc.pl.levels) }}</span></p>
-            <p class="flex items-center gap-2"><i class="fas fa-user-friends w-4 text-center" :style="{ color: svc.tone }" aria-hidden="true"></i><span><strong class="text-ink">{{ t('Format', 'Forma') }}:</strong> {{ t(svc.en.format, svc.pl.format) }}</span></p>
-            <p class="flex items-center gap-2"><i class="fas fa-clock w-4 text-center" :style="{ color: svc.tone }" aria-hidden="true"></i><span><strong class="text-ink">{{ t('Duration', 'Czas trwania') }}:</strong> {{ t(svc.en.duration, svc.pl.duration) }}</span></p>
+            <p v-if="svc.pl.levels" class="flex items-center gap-2"><Icon name="layer-group" class="w-4 text-center" :style="{ color: svc.tone }" /><span><strong class="text-ink">{{ t('Levels', 'Poziomy') }}:</strong> {{ t(svc.en.levels, svc.pl.levels) }}</span></p>
+            <p class="flex items-center gap-2"><Icon name="user-group" class="w-4 text-center" :style="{ color: svc.tone }" /><span><strong class="text-ink">{{ t('Format', 'Forma') }}:</strong> {{ t(svc.en.format, svc.pl.format) }}</span></p>
+            <p class="flex items-center gap-2"><Icon name="clock" class="w-4 text-center" :style="{ color: svc.tone }" /><span><strong class="text-ink">{{ t('Duration', 'Czas trwania') }}:</strong> {{ t(svc.en.duration, svc.pl.duration) }}</span></p>
           </div>
 
           <p v-if="svc.pl.note" class="note text-xs italic text-ink-soft mt-5">
@@ -49,7 +49,7 @@
               :aria-expanded="pricesOpen[k] ? 'true' : 'false'"
             >
               <span>{{ pricesOpen[k] ? t('Hide price', 'Ukryj cenę') : t('See the price', 'Zobacz cenę') }}</span>
-              <i class="fas fa-chevron-down transition-transform duration-300" :style="{ transform: pricesOpen[k] ? 'rotate(180deg)' : 'rotate(0deg)' }" aria-hidden="true"></i>
+              <Icon name="chevron-down" class="transition-transform duration-300" :style="{ transform: pricesOpen[k] ? 'rotate(180deg)' : 'rotate(0deg)' }" />
             </button>
 
             <div v-show="pricesOpen[k]" class="mt-4">
@@ -66,7 +66,7 @@
 
             <a href="#contact" class="btn-primary btn-sm mt-6 self-start">
               {{ t('Book a trial lesson', 'Umów lekcję próbną') }}
-              <i class="fas fa-arrow-right text-[0.8em]" aria-hidden="true"></i>
+              <Icon name="arrow-right" class="text-[0.8em]" />
             </a>
           </div>
         </article>
@@ -210,11 +210,11 @@ const services = [
 
 // Quick-scan reassurances beside the intro
 const facts = [
-  { icon: 'fas fa-laptop',        en: 'Online lessons',        pl: 'Lekcje online' },
-  { icon: 'fas fa-comments',      en: 'Conversations',         pl: 'Konwersacje' },
-  { icon: 'fas fa-book-open',     en: 'Comprehensive English',  pl: 'Angielski kompleksowo' },
-  { icon: 'fas fa-file-alt',      en: 'Exams',                 pl: 'Egzaminy' },
-  { icon: 'fas fa-layer-group',   en: 'Levels A1-C1',          pl: 'Poziomy A1-C1' },
+  { icon: 'laptop',        en: 'Online lessons',        pl: 'Lekcje online' },
+  { icon: 'comments',      en: 'Conversations',         pl: 'Konwersacje' },
+  { icon: 'book-open',     en: 'Comprehensive English',  pl: 'Angielski kompleksowo' },
+  { icon: 'file-lines',      en: 'Exams',                 pl: 'Egzaminy' },
+  { icon: 'layer-group',   en: 'Levels A1-C1',          pl: 'Poziomy A1-C1' },
 ]
 </script>
 

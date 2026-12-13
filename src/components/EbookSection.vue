@@ -18,7 +18,7 @@
           <div class="mt-9">
             <a href="/ebook/" class="btn-primary">
               {{ t('Get the free ebook', 'Odbierz darmowy ebook') }}
-              <i class="fas fa-arrow-right text-[0.8em]" aria-hidden="true"></i>
+              <Icon name="arrow-right" class="text-[0.8em]" />
             </a>
           </div>
         </div>

@@ -15,6 +15,43 @@
    labels, so CTAs run dark ink text on coral, and each accent
    carries a derived text-safe deep shade, same discipline as before.
    ============================================================ */
+
+/* ── Self-hosted fonts ─────────────────────────────────
+   Variable woff2 files cut to Latin + Polish (scripts/fonts/README.md).
+   The two roman files are preloaded in index.html. The "Fallback" faces
+   reshape a local font to the web font's size, so text does not jump
+   when the real font arrives. */
+@font-face {
+  font-family: 'Newsreader';
+  src: url('./assets/fonts/newsreader-roman.woff2') format('woff2');
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('./assets/fonts/newsreader-italic.woff2') format('woff2');
+  font-weight: 400 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Albert Sans';
+  src: url('./assets/fonts/albertsans-roman.woff2') format('woff2');
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Albert Sans';
+  src: url('./assets/fonts/albertsans-italic.woff2') format('woff2');
+  font-weight: 400 800; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Times New Roman');
+  size-adjust: 99.23%; ascent-override: 74.07%; descent-override: 26.71%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Albert Sans Fallback';
+  src: local('Arial');
+  size-adjust: 103.2%; ascent-override: 92.05%; descent-override: 24.22%; line-gap-override: 0%;
+}
+
 :root {
   /* ── Scheme source colours ─────────────────────────── */
   --linen:          #FAF4EA;   /* cream paper ground, tuned to the pastels            */
@@ -55,8 +92,8 @@
   --radius-bubble:  18px;
 
   /* ── Type ─────────────────────────────────────────── */
-  --font-body:      'Albert Sans', 'Segoe UI', system-ui, sans-serif;
-  --font-display:   'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body:      'Albert Sans', 'Albert Sans Fallback', 'Segoe UI', system-ui, sans-serif;
+  --font-display:   'Newsreader', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
 
   /* ── Motion ───────────────────────────────────────── */
   --ease-quint:     cubic-bezier(0.22, 1, 0.36, 1);

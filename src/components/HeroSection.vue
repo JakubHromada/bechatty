@@ -45,17 +45,23 @@
             <rect x="150" y="100" width="350" height="440" rx="72" fill="var(--sage)" />
             <polygon points="270,538 286,598 316,538" fill="var(--sage)" />
           </svg>
-          <img
-            ref="photo"
-            src="/ola_image.jpg"
-            srcset="/ola_image-900.webp 900w, /ola_image-1400.webp 1400w, /ola_image.jpg 2156w"
-            sizes="(max-width: 719.9px) 60vw, 420px"
-            decoding="async"
-            :alt="t('Aleksandra Susek-Hromada, English teacher', 'Aleksandra Susek-Hromada, nauczycielka języka angielskiego')"
-            class="mark-photo"
-            width="2156" height="3840"
-            fetchpriority="high"
-          />
+          <!-- sizes = the photo's real width: 61% of the mark, at most 440px wide on phones and about 545px on desktop -->
+          <picture>
+            <source type="image/avif"
+              srcset="/ola_image-480.avif 480w, /ola_image-720.avif 720w, /ola_image-900.avif 900w, /ola_image-1400.avif 1400w"
+              sizes="(max-width: 719.9px) min(55vw, 269px), min(30vw, 350px)" />
+            <img
+              ref="photo"
+              src="/ola_image.jpg"
+              srcset="/ola_image-480.webp 480w, /ola_image-720.webp 720w, /ola_image-900.webp 900w, /ola_image-1400.webp 1400w, /ola_image.jpg 2156w"
+              sizes="(max-width: 719.9px) min(55vw, 269px), min(30vw, 350px)"
+              decoding="async"
+              :alt="t('Aleksandra Susek-Hromada, English teacher', 'Aleksandra Susek-Hromada, nauczycielka języka angielskiego')"
+              class="mark-photo"
+              width="2156" height="3840"
+              fetchpriority="high"
+            />
+          </picture>
           <svg class="mark-svg mark-dots" viewBox="-20 -20 540 640" aria-hidden="true">
             <circle ref="dot0" cx="238" cy="290" r="31" />
             <circle ref="dot1" cx="325" cy="290" r="31" />
@@ -100,14 +106,15 @@ const stats = [
 
 /* ── The arrival. Timeline, ms after the mark comes into view ──
  *    0  coral bubble grows out of its tail: squash, stretch, settle  (squash and stretch, follow-through)
- *  160  blue bubble does the same, overlapping                       (overlapping action)
- *  480  typing dots hop once, 110ms apart: she is typing             (anticipation)
- * 1100  outer dots slide into the middle one                         (anticipation)
- * 1360  the middle dot fades and Ola's photo opens out of it         (staging)
+ *  110  blue bubble does the same, overlapping                       (overlapping action)
+ *  340  typing dots hop once, 77ms apart: she is typing              (anticipation)
+ *  770  outer dots slide into the middle one                         (anticipation)
+ *  950  the middle dot fades and Ola's photo opens out of it         (staging)
+ * The photo is the page's largest paint on desktop, so the opening stays early.
  */
-const AT = { coral: 0, blue: 160, dots: 480, gather: 1100, open: 1360 }
+const AT = { coral: 0, blue: 110, dots: 340, gather: 770, open: 950 }
 const BUBBLE = {
-  dur: 760,
+  dur: 530,
   easing: 'cubic-bezier(0.32, 0.72, 0, 1)',
   keys: [
     { transform: 'translateY(28px) scale(0.86, 0.86)', opacity: 0 },
@@ -117,8 +124,8 @@ const BUBBLE = {
     { transform: 'none', opacity: 1 },
   ],
 }
-const DOTS = { hop: 16, gap: 110, round: 460, rounds: 1, spacing: 87, gatherDur: 260 }
-const OPEN = { dur: 1000, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', at: '50% 43%', from: '4%', to: '80%' }
+const DOTS = { hop: 16, gap: 77, round: 320, rounds: 1, spacing: 87, gatherDur: 180 }
+const OPEN = { dur: 700, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', at: '50% 43%', from: '4%', to: '80%' }
 const DEPTH = { coral: -12, blue: 16, k: 0.08, damping: 0.82 }
 
 const mark = ref(null), coralLayer = ref(null), blueLayer = ref(null), photo = ref(null)

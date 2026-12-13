@@ -10,7 +10,7 @@
       <div class="rating-box mt-8" v-reveal>
         <span class="num text-[2rem] leading-none text-walnut">5.0</span>
         <span class="flex flex-col items-start">
-          <span class="flex gap-0.5 text-terra-deep text-sm" aria-hidden="true"><i v-for="n in 5" :key="'rs'+n" class="fas fa-star"></i></span>
+          <span class="flex gap-0.5 text-terra-deep text-sm" aria-hidden="true"><Icon name="star" v-for="n in 5" :key="'rs'+n" /></span>
           <span class="text-xs text-ink-soft mt-1">{{ t('from real student and parent reviews', 'z prawdziwych opinii uczniów i rodziców') }}</span>
         </span>
         <span class="sr-only">{{ t('Rated 5 out of 5 from real student and parent reviews', 'Ocena 5 na 5 z prawdziwych opinii uczniów i rodziców') }}</span>
@@ -20,7 +20,7 @@
       <figure v-if="featured" class="feature-panel mt-10" v-reveal>
         <div class="flex items-center gap-3 flex-wrap">
           <span class="sr-only">{{ t('Rated 5 out of 5 stars', 'Ocena 5 na 5 gwiazdek') }}</span>
-          <span class="flex gap-0.5 feature-stars text-sm" aria-hidden="true"><i v-for="n in 5" :key="'fs'+n" class="fas fa-star"></i></span>
+          <span class="flex gap-0.5 feature-stars text-sm" aria-hidden="true"><Icon name="star" v-for="n in 5" :key="'fs'+n" /></span>
           <span class="feature-tag">{{ t('Parent review', 'Opinia rodzica') }}</span>
         </div>
         <blockquote
@@ -33,7 +33,7 @@
           :aria-expanded="featuredOpen ? 'true' : 'false'"
         >
           <span>{{ featuredOpen ? t('Show less', 'Zwiń') : t('Show more', 'Rozwiń') }}</span>
-          <i class="fas fa-chevron-down transition-transform duration-300" :style="{ transform: featuredOpen ? 'rotate(180deg)' : 'rotate(0deg)' }" aria-hidden="true"></i>
+          <Icon name="chevron-down" class="transition-transform duration-300" :style="{ transform: featuredOpen ? 'rotate(180deg)' : 'rotate(0deg)' }" />
         </button>
         <figcaption class="mt-6 text-sm">
           <strong class="feature-name">{{ featured.name }}</strong>
@@ -51,7 +51,7 @@
           <span class="msg-avatar">{{ review.initial }}</span>
           <div class="msg" :class="i % 3 === 1 ? 'msg--sage' : ''">
             <span class="sr-only">{{ t('Rated 5 out of 5 stars', 'Ocena 5 na 5 gwiazdek') }}</span>
-            <span class="flex gap-0.5 text-terra-deep text-sm mb-2.5" aria-hidden="true"><i v-for="n in 5" :key="'c'+i+'-'+n" class="fas fa-star"></i></span>
+            <span class="flex gap-0.5 text-terra-deep text-sm mb-2.5" aria-hidden="true"><Icon name="star" v-for="n in 5" :key="'c'+i+'-'+n" /></span>
             <blockquote class="text-ink-soft leading-relaxed text-[0.95rem]">{{ t(review.en.text, review.pl.text) }}</blockquote>
             <figcaption class="mt-3.5 text-xs">
               <strong class="text-ink block">{{ review.name }}</strong>
@@ -63,7 +63,7 @@
 
       <!-- Invitation: your story could be next, in-metaphor -->
       <div class="msg-row max-w-[440px] mt-2" v-reveal>
-        <span class="msg-avatar msg-avatar--join" aria-hidden="true"><i class="fas fa-plus"></i></span>
+        <span class="msg-avatar msg-avatar--join" aria-hidden="true"><Icon name="plus" /></span>
         <a href="#contact" class="msg msg--join">
           <span class="chat-dots text-terra-deep mb-2" aria-hidden="true"><i></i><i></i><i></i></span>
           <p class="font-bold text-ink">{{ t('Your story could be next', 'Twoja historia może być następna') }}</p>

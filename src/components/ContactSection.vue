@@ -21,23 +21,23 @@
           </p>
           <div class="flex flex-col gap-3">
             <div class="flex items-center gap-3 text-ink-soft text-sm">
-              <i class="fas fa-envelope text-terra-deep w-5 text-center" aria-hidden="true"></i>
+              <Icon name="envelope" class="text-terra-deep w-5 text-center" />
               <a href="mailto:bechattyschool@mail.com" class="hover:text-walnut transition-colors">bechattyschool@mail.com</a>
             </div>
             <div class="flex items-center gap-3 text-ink-soft text-sm">
-              <i class="fas fa-phone text-terra-deep w-5 text-center" aria-hidden="true"></i>
+              <Icon name="phone" class="text-terra-deep w-5 text-center" />
               <a href="tel:+48783433335" class="hover:text-walnut transition-colors">(+48) 783 433 335</a>
             </div>
             <div class="flex items-center gap-3 text-ink-soft text-sm">
-              <i class="fab fa-instagram text-terra-deep w-5 text-center" aria-hidden="true"></i>
+              <Icon name="instagram" class="text-terra-deep w-5 text-center" />
               <a href="https://www.instagram.com/be_chatty/" target="_blank" rel="noopener" class="hover:text-walnut transition-colors">@be_chatty<span class="sr-only"> {{ t('(opens in a new tab)', '(otwiera się w nowej karcie)') }}</span></a>
             </div>
             <div class="flex items-center gap-3 text-ink-soft text-sm">
-              <i class="fab fa-facebook text-terra-deep w-5 text-center" aria-hidden="true"></i>
+              <Icon name="facebook" class="text-terra-deep w-5 text-center" />
               <a href="https://www.facebook.com/profile.php?id=61564479697405" target="_blank" rel="noopener" class="hover:text-walnut transition-colors">Facebook<span class="sr-only"> {{ t('(opens in a new tab)', '(otwiera się w nowej karcie)') }}</span></a>
             </div>
             <div class="flex items-center gap-3 text-ink-soft text-sm">
-              <i class="fas fa-building text-terra-deep w-5 text-center" aria-hidden="true"></i>
+              <Icon name="building" class="text-terra-deep w-5 text-center" />
               <span>NIP: <span class="font-medium">5512651594</span></span>
             </div>
           </div>
@@ -84,7 +84,7 @@
           </div>
 
           <button type="submit" :disabled="sending" :aria-busy="sending ? 'true' : 'false'" class="btn-primary w-full disabled:opacity-60 disabled:cursor-not-allowed">
-            <i :class="sending ? 'fas fa-spinner fa-spin mr-2' : 'fas fa-paper-plane mr-2'" aria-hidden="true"></i>
+            <Icon :name="sending ? 'spinner' : 'paper-plane'" :spin="sending" class="mr-2" />
             {{ sending ? t('Sending…', 'Wysyłanie…') : t('Send Message', 'Wyślij wiadomość') }}
           </button>
           <p aria-live="polite" class="text-center text-sm font-bold min-h-[1.25rem]" :style="{ color: note.color }">{{ note.text }}</p>

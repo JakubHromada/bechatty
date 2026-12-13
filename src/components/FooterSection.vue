@@ -13,7 +13,7 @@
           </p>
           <a href="#contact" class="btn-primary btn-sm mt-6 footer-cta">
             {{ t('Book a trial lesson', 'Umów lekcję próbną') }}
-            <i class="fas fa-arrow-right text-[0.8em]" aria-hidden="true"></i>
+            <Icon name="arrow-right" class="text-[0.8em]" />
           </a>
         </div>
 
@@ -30,13 +30,13 @@
           <p class="footer-label">{{ t('Get in touch', 'Kontakt') }}</p>
           <div class="flex flex-col gap-3 mt-4">
             <a href="mailto:bechattyschool@mail.com" class="text-sm flex items-center gap-2.5 footer-link">
-              <i class="fas fa-envelope" style="color:var(--terra)" aria-hidden="true"></i>bechattyschool@mail.com
+              <Icon name="envelope" style="color:var(--terra)" />bechattyschool@mail.com
             </a>
             <a href="tel:+48783433335" class="text-sm flex items-center gap-2.5 footer-link">
-              <i class="fas fa-phone" style="color:var(--terra)" aria-hidden="true"></i>(+48) 783 433 335
+              <Icon name="phone" style="color:var(--terra)" />(+48) 783 433 335
             </a>
             <a href="https://www.instagram.com/be_chatty/" target="_blank" rel="noopener" class="text-sm flex items-center gap-2.5 footer-link">
-              <i class="fab fa-instagram" style="color:var(--terra)" aria-hidden="true"></i>@be_chatty
+              <Icon name="instagram" style="color:var(--terra)" />@be_chatty
             </a>
           </div>
         </div>
