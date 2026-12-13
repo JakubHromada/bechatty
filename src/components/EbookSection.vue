@@ -24,7 +24,12 @@
         </div>
 
         <a href="/ebook/" class="ebook-cover" tabindex="-1" aria-hidden="true">
-          <img src="/ebook/ola.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async" />
+          <!-- the cover is at most 300px wide (minus its 2px border) -->
+          <picture>
+            <source type="image/avif" srcset="/ebook/ola-300.avif 300w, /ebook/ola-600.avif 600w, /ebook/ola-800.avif 800w" sizes="296px" />
+            <img src="/ebook/ola.jpg" srcset="/ebook/ola-300.webp 300w, /ebook/ola-600.webp 600w, /ebook/ola-800.webp 800w" sizes="296px"
+                 alt="" width="800" height="1000" loading="lazy" decoding="async" />
+          </picture>
           <span class="cover-tag">{{ t('25 phrases', '25 zwrotów') }}</span>
         </a>
 
