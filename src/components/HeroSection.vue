@@ -189,14 +189,15 @@ function stepDepth() {
 onMounted(() => {
   if (snapshot) return                              // the static page keeps the 'wait' state
   if (reduceMotion || !('IntersectionObserver' in window)) { phase.value = 'open'; return }
-  // Play when the mark is really on screen: on phones it sits below the headline.
+  // Play when the mark comes on screen: on phones only its top edge shows
+  // under the headline, so a small visible part is enough to start.
   observer = new IntersectionObserver(entries => {
     if (!entries.some(e => e.isIntersecting)) return
     observer.disconnect()
     // two frames later: the app's first full paint is done, so the arrival
     // doesn't share its opening frames with the start-up work
     requestAnimationFrame(() => requestAnimationFrame(playArrival))
-  }, { threshold: 0.35 })
+  }, { threshold: 0.1 })
   observer.observe(mark.value)
 })
 onUnmounted(() => { cancelAnimationFrame(raf); observer?.disconnect() })
